@@ -6,4 +6,6 @@
 
 [Переглянути BPMN-діаграму (PNG)](diagrams/CyberHygiene_BPMN_Register_Login.png)
 
+[Редагувати BPMN-діаграму (Draw.io)](diagrams/CyberHygiene_BPMN_Register_Login.drawio)
 
+[Переглянути діаграму SVG](diagrams/CyberHygiene_BPMN_Register_Login.svg)
