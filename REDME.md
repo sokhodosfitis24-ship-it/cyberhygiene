@@ -2,4 +2,8 @@
 Він допомагає розпізнавати фішингові атаки.створювати надійні паролі та захищати персональні дані в інтернеті
 ## BPMN-модель процесу
 
-[Діаграма реєстрації та авторизації](docs/CyberHygiene_BPMN_Register_Login.png)
+Діаграма процесу реєстрації та авторизації користувача:
+
+[Переглянути BPMN-діаграму (PNG)](diagrams/CyberHygiene_BPMN_Register_Login.png)
+
+[Завантажити редагований файл (Draw.io)](diagrams/CyberHygiene_BPMN_Register_Login.drawio)
