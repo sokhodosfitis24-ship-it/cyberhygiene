@@ -26,22 +26,36 @@ form.addEventListener("submit", function (event) {
         return;
     }
 
-    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    try {
+        const storedUsers = localStorage.getItem("users");
+        const users = storedUsers ? JSON.parse(storedUsers) : [];
 
-    const userExists = users.some(
-        user => user.email.toLowerCase() === email.toLowerCase()
-    );
+        if (!Array.isArray(users)) {
+            throw new Error("Некоректний формат даних.");
+        }
 
-    if (userExists) {
-        showMessage("Користувач із такою поштою вже існує.", "error");
-        return;
+        const userExists = users.some(
+            user => user.email?.toLowerCase() === email.toLowerCase()
+        );
+
+        if (userExists) {
+            showMessage("Користувач із такою поштою вже існує.", "error");
+            return;
+        }
+
+        users.push({ email: email });
+        localStorage.setItem("users", JSON.stringify(users));
+
+        showMessage("Реєстрація успішна!", "success");
+        form.reset();
+
+    } catch (error) {
+        showMessage(
+            "Не вдалося зберегти дані. Спробуйте ще раз.",
+            "error"
+        );
+        console.error("Registration error:", error);
     }
-
-    users.push({ email: email });
-    localStorage.setItem("users", JSON.stringify(users));
-
-    showMessage("Реєстрація успішна!", "success");
-    form.reset();
 });
 
 function showMessage(text, type) {
