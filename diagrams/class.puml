@@ -1,0 +1,61 @@
+@startuml
+class User {
+ -id: int
+ -email: string
+ -password_hash: string
+ -created_at: datetime
+ +register(): bool
+ +login(): bool
+ +viewHistory(): list
+}
+class Admin {
+ +manageQuestions(): void
+ +viewStatistics(): dict
+}
+class Quiz {
+ -id: int
+ -title: string
+ -description: string
+ +start(): void
+ +getQuestions(): list
+}
+class Question {
+ -id: int
+ -text: string
+ -explanation: string
+ +checkAnswer(): bool
+}
+class AnswerOption {
+ -id: int
+ -text: string
+ -is_correct: bool
+}
+class QuizAttempt {
+ -id: int
+ -started_at: datetime
+ -score: float
+ +calculateResult(): float
+}
+class AttemptAnswer {
+ -id: int
+ -selected_option_id: int
+ -is_correct: bool
+}
+class PhishingExample {
+ -id: int
+ -title: string
+ -description: string
+ -warning_signs: string
+}
+class PasswordChecker {
+ +checkStrength(password): string
+}
+Admin --|> User
+User "1" -- "0..*" QuizAttempt : проходить
+Quiz "1" o-- "0..*" Question : містить
+Question "1" *-- "2..*" AnswerOption : має варіанти
+QuizAttempt "1" *-- "0..*" AttemptAnswer : зберігає
+Quiz "1" -- "0..*" QuizAttempt : використовується у
+User ..> PasswordChecker : перевіряє пароль
+Quiz ..> PhishingExample : рекомендує матеріали
+@enduml

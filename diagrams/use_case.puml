@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+actor "Користувач" as User
+actor "Адміністратор" as Admin
+rectangle "CyberHygiene" {
+ usecase "Зареєструватися" as Register
+ usecase "Увійти в систему" as Login
+ usecase "Перевірити надійність пароля" as Password
+ usecase "Пройти тестування" as Quiz
+ usecase "Переглянути правильні відповіді" as Answers
+ usecase "Переглянути історію результатів" as History
+ usecase "Вивчити приклади фішингу" as Phishing
+ usecase "Переглянути профіль" as Profile
+ usecase "Керувати питаннями тестів" as Manage
+ usecase "Переглянути статистику" as Stats
+ usecase "Перевірити автентифікацію" as Auth
+}
+User --> Register
+User --> Login
+User --> Password
+User --> Quiz
+User --> Answers
+User --> History
+User --> Phishing
+User --> Profile
+Admin --> Login
+Admin --> Manage
+Admin --> Stats
+Quiz ..> Auth : <<include>>
+History ..> Auth : <<include>>
+Manage ..> Auth : <<include>>
+Answers ..> Quiz : <<extend>>
+@enduml

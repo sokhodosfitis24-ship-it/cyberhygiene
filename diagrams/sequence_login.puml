@@ -1,0 +1,33 @@
+@startuml
+actor "Користувач" as User
+boundary "Веб-інтерфейс\n(HTML/CSS/JS)" as UI
+control "AuthController\n(Flask)" as Controller
+control "AuthService" as Service
+entity "UserRepository" as Repo
+database "SQLite" as DB
+User -> UI : Вводить email і пароль
+UI -> Controller : POST /login
+activate Controller
+Controller -> Service : authenticate(email, password)
+activate Service
+Service -> Repo : findByEmail(email)
+activate Repo
+Repo -> DB : SELECT user WHERE email=?
+activate DB
+DB --> Repo : запис користувача / порожньо
+deactivate DB
+Repo --> Service : user / null
+deactivate Repo
+alt Користувача знайдено і пароль правильний
+ Service -> Service : verifyPassword(hash)
+ Service --> Controller : успішна автентифікація
+ Controller --> UI : 200 OK + сесія
+ UI --> User : Відкриває особистий кабінет
+else Користувача не знайдено або пароль неправильний
+ Service --> Controller : помилка автентифікації
+ Controller --> UI : 401 Unauthorized
+ UI --> User : Повідомлення про помилку
+end
+deactivate Service
+deactivate Controller
+@enduml
