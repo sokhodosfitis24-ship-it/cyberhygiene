@@ -8,3 +8,4 @@
 
 
 [Переглянути діаграму SVG](diagrams/CyberHygiene_BPMN_Register_Login.svg)
+README_Architecture_section.md.
