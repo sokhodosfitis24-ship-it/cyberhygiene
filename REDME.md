@@ -8,4 +8,17 @@
 
 
 [Переглянути діаграму SVG](diagrams/CyberHygiene_BPMN_Register_Login.svg)
-README_Architecture_section.md.
+
+## Architecture
+
+UML-діаграми архітектури проєкту CyberHygiene:
+
+- [Use Case Diagram (PNG)](docs/diagrams/use_case.png)
+- [Class Diagram (PNG)](docs/diagrams/class.png)
+- [Sequence Diagram: Login (PNG)](docs/diagrams/sequence_login.png)
+
+Вихідний PlantUML-код:
+
+- [use_case.puml](docs/diagrams/use_case.puml)
+- [class.puml](docs/diagrams/class.puml)
+- [sequence_login.puml](docs/diagrams/sequence_login.puml)
