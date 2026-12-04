@@ -23,6 +23,4 @@ The registration module allows users to create an account.
 4. Confirm your password.
 5. Click the registration button.
 
-## Note
-This is an educational prototype. User data is stored locally
-in the browser and is not sent to a server.
+
