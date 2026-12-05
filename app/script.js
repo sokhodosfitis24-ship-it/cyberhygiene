@@ -34,7 +34,13 @@ function handleRegistration(event) {
         users.push({ email: userData.email });
         saveUsers(users);
 
-        clearRegistrationForm();
+        // Очищення всіх полів після успішної реєстрації
+        form.reset();
+
+        document.getElementById("email").value = "";
+        document.getElementById("password").value = "";
+        document.getElementById("confirmPassword").value = "";
+
         showMessage("Реєстрація успішна!", "success");
 
     } catch (error) {
@@ -96,32 +102,16 @@ function getUsers() {
 }
 
 function saveUsers(users) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(users)
+    );
 }
 
 function isEmailRegistered(users, email) {
     return users.some(
         user => user.email.toLowerCase() === email.toLowerCase()
     );
-}
-
-function clearRegistrationForm() {
-    const emailInput = document.getElementById("email");
-    const passwordInput = document.getElementById("password");
-    const confirmPasswordInput =
-        document.getElementById("confirmPassword");
-
-    if (emailInput) {
-        emailInput.value = "";
-    }
-
-    if (passwordInput) {
-        passwordInput.value = "";
-    }
-
-    if (confirmPasswordInput) {
-        confirmPasswordInput.value = "";
-    }
 }
 
 function showMessage(text, type) {
