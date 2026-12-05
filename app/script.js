@@ -1,50 +1,37 @@
+
 const form = document.getElementById("registrationForm");
 const message = document.getElementById("message");
 
-form.addEventListener("submit", function (event) {
+const STORAGE_KEY = "users";
+
+if (form && message) {
+    form.addEventListener("submit", handleRegistration);
+}
+
+function handleRegistration(event) {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const confirmPassword =
-        document.getElementById("confirmPassword").value;
+    const userData = getFormData();
+    const validationError = validateUserData(userData);
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
-        showMessage("Введіть коректну електронну пошту.", "error");
-        return;
-    }
-
-    if (password.length < 8) {
-        showMessage("Пароль повинен містити мінімум 8 символів.", "error");
-        return;
-    }
-
-    if (password !== confirmPassword) {
-        showMessage("Паролі не збігаються.", "error");
+    if (validationError) {
+        showMessage(validationError, "error");
         return;
     }
 
     try {
-        const storedUsers = localStorage.getItem("users");
-        const users = storedUsers ? JSON.parse(storedUsers) : [];
+        const users = getUsers();
 
-        if (!Array.isArray(users)) {
-            throw new Error("Некоректний формат даних.");
-        }
-
-        const userExists = users.some(
-            user => user.email?.toLowerCase() === email.toLowerCase()
-        );
-
-        if (userExists) {
-            showMessage("Користувач із такою поштою вже існує.", "error");
+        if (isEmailRegistered(users, userData.email)) {
+            showMessage(
+                "Користувач із такою поштою вже існує.",
+                "error"
+            );
             return;
         }
 
-        users.push({ email: email });
-        localStorage.setItem("users", JSON.stringify(users));
+        users.push({ email: userData.email });
+        saveUsers(users);
 
         showMessage("Реєстрація успішна!", "success");
         form.reset();
@@ -56,9 +43,72 @@ form.addEventListener("submit", function (event) {
         );
         console.error("Registration error:", error);
     }
-});
+}
+
+function getFormData() {
+    return {
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value,
+        confirmPassword:
+            document.getElementById("confirmPassword").value
+    };
+}
+
+function validateUserData(userData) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(userData.email)) {
+        return "Введіть коректну електронну пошту.";
+    }
+
+    if (userData.password.length < 8) {
+        return "Пароль повинен містити мінімум 8 символів.";
+    }
+
+    if (userData.password !== userData.confirmPassword) {
+        return "Паролі не збігаються.";
+    }
+
+    return null;
+}
+
+function getUsers() {
+    const storedUsers = localStorage.getItem(STORAGE_KEY);
+
+    if (!storedUsers) {
+        return [];
+    }
+
+    const users = JSON.parse(storedUsers);
+
+    if (
+        !Array.isArray(users) ||
+        !users.every(user =>
+            user &&
+            typeof user.email === "string"
+        )
+    ) {
+        throw new Error("Некоректний формат даних користувачів.");
+    }
+
+    return users;
+}
+
+function saveUsers(users) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+}
+
+function isEmailRegistered(users, email) {
+    return users.some(
+        user => user.email.toLowerCase() === email.toLowerCase()
+    );
+}
 
 function showMessage(text, type) {
+    if (!message) {
+        return;
+    }
+
     message.textContent = text;
     message.style.color = type === "success" ? "green" : "red";
 }
