@@ -63,9 +63,11 @@ describe("CyberHygiene storage tests", () => {
     document.getElementById("password").value = "Password123";
     document.getElementById("confirmPassword").value = "Password123";
 
-    // Act
-    const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
+    const consoleError = jest
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
 
+    // Act
     document.getElementById("registrationForm").dispatchEvent(
       new Event("submit", { bubbles: true, cancelable: true })
     );
@@ -75,5 +77,31 @@ describe("CyberHygiene storage tests", () => {
       .toBe("Не вдалося зберегти дані. Спробуйте ще раз.");
 
     consoleError.mockRestore();
+  });
+
+  test("should_show_error_when_local_storage_is_unavailable", () => {
+    // Arrange
+    document.getElementById("email").value = "user@example.com";
+    document.getElementById("password").value = "Password123";
+    document.getElementById("confirmPassword").value = "Password123";
+
+    jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("Storage unavailable");
+    });
+
+    const consoleError = jest
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+
+    // Act
+    document.getElementById("registrationForm").dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true })
+    );
+
+    // Assert
+    expect(document.getElementById("message").textContent)
+      .toBe("Не вдалося зберегти дані. Спробуйте ще раз.");
+
+    jest.restoreAllMocks();
   });
 });
