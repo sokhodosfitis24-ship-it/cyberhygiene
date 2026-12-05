@@ -3,6 +3,7 @@ const form = document.getElementById("registrationForm");
 const message = document.getElementById("message");
 
 const STORAGE_KEY = "users";
+const MIN_PASSWORD_LENGTH = 8;
 
 if (form && message) {
     form.addEventListener("submit", handleRegistration);
@@ -33,8 +34,8 @@ function handleRegistration(event) {
         users.push({ email: userData.email });
         saveUsers(users);
 
+        clearRegistrationForm();
         showMessage("Реєстрація успішна!", "success");
-        form.reset();
 
     } catch (error) {
         showMessage(
@@ -61,7 +62,7 @@ function validateUserData(userData) {
         return "Введіть коректну електронну пошту.";
     }
 
-    if (userData.password.length < 8) {
+    if (userData.password.length < MIN_PASSWORD_LENGTH) {
         return "Пароль повинен містити мінімум 8 символів.";
     }
 
@@ -102,6 +103,14 @@ function isEmailRegistered(users, email) {
     return users.some(
         user => user.email.toLowerCase() === email.toLowerCase()
     );
+}
+
+function clearRegistrationForm() {
+    form.reset();
+
+    document.getElementById("email").value = "";
+    document.getElementById("password").value = "";
+    document.getElementById("confirmPassword").value = "";
 }
 
 function showMessage(text, type) {
