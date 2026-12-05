@@ -65,3 +65,38 @@ describe("CyberHygiene registration", () => {
       .toBe("Пароль повинен містити мінімум 8 символів.");
   });
 });
+
+  test("should_trim_email_when_email_contains_surrounding_spaces", () => {
+    // Arrange
+    document.getElementById("email").value = "  user@example.com  ";
+    document.getElementById("password").value = "Password123";
+    document.getElementById("confirmPassword").value = "Password123";
+
+    // Act
+    document.getElementById("registrationForm").dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true })
+    );
+
+    // Assert
+    const users = JSON.parse(localStorage.getItem("users"));
+    expect(users[0].email).toBe("user@example.com");
+  });
+
+  test("should_reset_form_when_registration_is_successful", () => {
+    // Arrange
+    document.getElementById("email").value = "user@example.com";
+    document.getElementById("password").value = "Password123";
+    document.getElementById("confirmPassword").value = "Password123";
+
+    // Act
+    document.getElementById("registrationForm").dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true })
+    );
+
+    // Assert
+    expect([
+      document.getElementById("email").value,
+      document.getElementById("password").value,
+      document.getElementById("confirmPassword").value
+    ]).toEqual(["", "", ""]);
+  });
