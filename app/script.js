@@ -106,8 +106,21 @@ function isEmailRegistered(users, email) {
 }
 
 function clearRegistrationForm() {
-    if (form) {
-        form.reset();
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput =
+        document.getElementById("confirmPassword");
+
+    if (emailInput) {
+        emailInput.value = "";
+    }
+
+    if (passwordInput) {
+        passwordInput.value = "";
+    }
+
+    if (confirmPasswordInput) {
+        confirmPasswordInput.value = "";
     }
 }
 
