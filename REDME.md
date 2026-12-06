@@ -1,6 +1,7 @@
 Проект "Кібергігієна" присвячений навчанню користувачів основам цифрової безпеки.
 Він допомагає розпізнавати фішингові атаки.створювати надійні паролі та захищати персональні дані в інтернеті
-[![Run Jest Tests](https://img.shields.io/github/actions/workflow/status/sokhodofitis24-ship-it/cyberhygiene/tests.yml?branch=main&label=Run%20Jest%20Tests)](https://github.com/sokhodofitis24-ship-it/cyberhygiene/actions/workflows/tests.yml)## BPMN-модель процесу
+[![Run Jest Tests](https://github.com/sokhodofitis24-ship-it/cyberhygiene/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/sokhodofitis24-ship-it/cyberhygiene/actions/workflows/tests.yml)
+## BPMN-модель процесу
 
 Діаграма процесу реєстрації та авторизації користувача:
 
