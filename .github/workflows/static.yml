@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -32,8 +33,11 @@ jobs:
       - name: Upload app folder
         uses: actions/upload-pages-artifact@v4
         with:
+          name: cyberhygiene-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: ./app
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: cyberhygiene-pages-${{ github.run_id }}-${{ github.run_attempt }}
